@@ -198,6 +198,29 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;margin-top:30px}
 .modal .btn{width:100%;margin-top:4px}
 .modal .note{font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px}
 .modal .note svg{width:14px;height:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--paper-2);border:1.5px solid var(--line);border-radius:12px;padding:5px;margin-bottom:16px}
+.seg button{border:none;background:transparent;border-radius:8px;padding:10px 6px;font-family:inherit;font-weight:700;font-size:.92rem;color:var(--ink-soft);cursor:pointer;line-height:1.2}
+.seg button small{display:block;font-weight:500;font-size:.76rem;margin-top:2px}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--paper-2);overflow:hidden}
+.qty button{border:none;background:none;width:42px;height:44px;font-size:1.3rem;cursor:pointer;color:var(--ink)}
+.qty input{border:none!important;background:none!important;text-align:center;padding:0!important;font-weight:700}
+.hint{font-size:.8rem;color:var(--ink-soft);margin:-8px 0 14px}
+.cgl{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--ink-soft);margin-bottom:16px}
+.cgl input{margin-top:3px;width:18px;height:18px;accent-color:var(--rust);flex:none}
+.cgl a{color:var(--rust);text-decoration:underline}
+.ok-view{text-align:center;padding:10px 0}
+.ok-view .tick{width:58px;height:58px;border-radius:50%;background:rgba(63,125,78,.14);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:1.7rem}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.price-grid div{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
+.price-grid b{font-family:"Bricolage Grotesque";font-size:1.25rem;display:block;letter-spacing:-.02em}
+.price-grid span{font-size:.75rem;color:var(--ink-soft)}
+.avail{font-size:.88rem;font-weight:600;border-radius:10px;padding:10px 12px;margin-bottom:14px;display:none}
+.avail.ok{display:block;background:rgba(63,125,78,.12);color:var(--ok)}
+.avail.no{display:block;background:rgba(194,74,27,.12);color:var(--rust)}
+.avail.wait{display:block;background:var(--paper-2);color:var(--ink-soft)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
 
 /* ---------- REVEAL ANIM ---------- */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
@@ -281,7 +304,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;margin-top:30px}
     <div class="steps">
       <div class="step reveal"><div class="num">01</div><h3>Choisissez</h3><p>Sélectionnez le volume adapté à vos affaires. En cas de doute, notre guide vous oriente.</p></div>
       <div class="step reveal"><div class="num">02</div><h3>Réservez</h3><p>Renseignez vos coordonnées et la date d'entrée souhaitée en moins de 2 minutes.</p></div>
-      <div class="step reveal"><div class="num">03</div><h3>Payez en ligne</h3><p>Paiement sécurisé par carte. Le premier mois est réglé, le box est à vous.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Payez en ligne</h3><p>Paiement sécurisé par carte, à la journée, à la semaine ou au mois. Le box est à vous.</p></div>
       <div class="step reveal"><div class="num">04</div><h3>Accédez</h3><p>Vous recevez votre code d'accès. Déposez vos affaires quand vous voulez.</p></div>
     </div>
   </div>
@@ -293,7 +316,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;margin-top:30px}
     <div class="sec-head reveal">
       <span class="eyebrow">Nos formats</span>
       <h2>Choisissez votre box.</h2>
-      <p>Six box de 24 m² avec 3 m sous plafond, divisibles en deux modules de 12 m². Tarifs mensuels tout compris, sans engagement.</p>
+      <p>Six box de 24 m² avec 3 m sous plafond, divisibles en deux modules de 12 m². Location à la journée, à la semaine ou au mois, sans engagement.</p>
     </div>
     <div class="box-grid" id="boxGrid"><!-- injecté par JS --></div>
   </div>
@@ -349,7 +372,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;margin-top:30px}
     </div>
     <div class="faq">
       <div class="q reveal"><button>Quelle taille de box me faut-il ?<span class="plus"></span></button><div class="a"><p>Nos box font 24 m² avec 3 m sous plafond (soit ~72 m³), et peuvent être divisés en deux modules de 12 m². En repère : 12 m² ≈ un T2/T3, 24 m² ≈ une grande maison ou du stock professionnel. Un doute ? Appelez-nous, on vous oriente.</p></div></div>
-      <div class="q reveal"><button>Y a-t-il une durée minimum ?<span class="plus"></span></button><div class="a"><p>Non. La location est mensuelle et sans engagement. Vous résiliez quand vous voulez avec un préavis simple, et ne payez que les mois utilisés.</p></div></div>
+      <div class="q reveal"><button>Y a-t-il une durée minimum ?<span class="plus"></span></button><div class="a"><p>Non. Vous pouvez louer un box dès une journée, à la semaine, ou au mois. La formule mensuelle est un abonnement sans engagement : il se renouvelle chaque mois et vous l'arrêtez quand vous voulez.</p></div></div>
       <div class="q reveal"><button>Comment j'accède à mon box ?<span class="plus"></span></button><div class="a"><p>Après paiement, vous recevez votre code d'accès personnel par e-mail. Vous accédez librement au site et à votre box pendant les horaires d'ouverture.</p></div></div>
       <div class="q reveal"><button>Mes affaires sont-elles en sécurité ?<span class="plus"></span></button><div class="a"><p>Le site est sous vidéosurveillance avec accès contrôlé par code. Les box sont individuels, fermés et ventilés. Nous vous recommandons d'assurer les biens de valeur.</p></div></div>
       <div class="q reveal"><button>Le paiement est-il sécurisé ?<span class="plus"></span></button><div class="a"><p>Oui. Le paiement se fait par carte bancaire via une plateforme sécurisée. Vos coordonnées bancaires ne transitent jamais en clair.</p></div></div>
@@ -400,36 +423,56 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;margin-top:30px}
 <!-- =============== MODAL RÉSERVATION =============== -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
-    <button class="close" id="modalClose">×</button>
-    <h3>Réserver un box</h3>
-    <p class="sub" id="modalSub">—</p>
+    <button class="close" id="modalClose" aria-label="Fermer">×</button>
+    <div id="formView">
+      <h3>Réserver un box</h3>
+      <p class="sub" id="modalSub">—</p>
 
-    <div class="field">
-      <label>Nom complet</label>
-      <input type="text" id="fNom" placeholder="Jean Dupont" />
-    </div>
-    <div class="field">
-      <label>E-mail</label>
-      <input type="email" id="fEmail" placeholder="vous@email.com" />
-    </div>
-    <div class="field">
-      <label>Téléphone</label>
-      <input type="tel" id="fTel" placeholder="06 12 34 56 78" />
-    </div>
-    <div class="field">
-      <label>Date d'entrée souhaitée</label>
-      <input type="date" id="fDate" />
-    </div>
+      <div class="seg" id="seg">
+        <button data-t="jour">Jour<small id="pj"></small></button>
+        <button data-t="semaine">Semaine<small id="ps"></small></button>
+        <button data-t="mois">Mois<small id="pm"></small></button>
+      </div>
 
-    <div class="recap">
-      <div class="r"><span id="recapBox">Box</span><span id="recapVol"></span></div>
-      <div class="r"><span>1er mois</span><span id="recapPrix"></span></div>
-    </div>
+      <div class="row2">
+        <div class="field">
+          <label>Date d'entrée</label>
+          <input type="date" id="fDate" />
+        </div>
+        <div class="field" id="qtyField">
+          <label id="qtyLabel">Nombre de jours</label>
+          <div class="qty"><button type="button" id="qMinus">−</button><input type="number" id="fQty" value="1" min="1" /><button type="button" id="qPlus">+</button></div>
+        </div>
+      </div>
+      <p class="hint" id="hint"></p>
 
-    <button class="btn" id="payBtn">Procéder au paiement sécurisé →</button>
-    <div class="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-      Paiement chiffré · vous serez redirigé vers notre plateforme
+      <div class="field"><label>Nom complet</label><input type="text" id="fNom" placeholder="Jean Dupont" autocomplete="name" /></div>
+      <div class="row2">
+        <div class="field"><label>E-mail</label><input type="email" id="fEmail" placeholder="vous@email.com" autocomplete="email" /></div>
+        <div class="field"><label>Téléphone</label><input type="tel" id="fTel" placeholder="06 12 34 56 78" autocomplete="tel" /></div>
+      </div>
+
+      <div class="recap">
+        <div class="r"><span id="rLine">—</span><span id="rUnit"></span></div>
+        <div class="r"><span id="rPeriod">—</span><span></span></div>
+        <div class="r"><span id="rTotalLbl">Total</span><span id="rTotal"></span></div>
+      </div>
+
+      <div class="avail" id="avail"></div>
+
+      <label class="cgl"><input type="checkbox" id="fCgl" /> <span>J'accepte les <a href="conditions-generales.html" target="_blank">conditions générales de location</a> de la SCI Oreca, exploitant d'Oreca Box.</span></label>
+
+      <button class="btn" id="payBtn">Payer et réserver →</button>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Paiement chiffré via Stripe · confirmation par e-mail
+      </div>
+    </div>
+    <div id="okView" class="ok-view" style="display:none">
+      <div class="tick">✓</div>
+      <h3>Demande enregistrée</h3>
+      <p class="sub" id="okMsg" style="margin-top:8px"></p>
+      <button class="btn" onclick="closeModal()">Fermer</button>
     </div>
   </div>
 </div>
@@ -440,90 +483,195 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;margin-top:30px}
 /* ===================================================================== */
 
 const CONFIG = {
-  // 👉 Colle ici ton lien Formspree (formspree.io) pour recevoir les demandes par e-mail.
-  //    Laisse vide ("") si tu ne veux pas encore l'activer.
-  formspree: "",
+  // 👉 Adresse du backend Cloudflare (ex. "https://orecabox-api.xxxx.workers.dev").
+  //    Vide = mode démo : la demande s'affiche sans paiement ni vérification des dispos.
+  api: "https://orecabox-api.a-ouzeau.workers.dev",
 
-  // 👉 Si tu n'as pas encore tes liens Stripe, mets false : un message de confirmation
-  //    s'affichera à la place du paiement (utile pour tester / lancer vite).
-  paiementActif: false
+  // 👉 Facultatif : lien Formspree pour recevoir une copie des demandes en mode démo.
+  formspree: ""
 };
 
-/* Chaque box. Tu modifies volume, surface, équivalent, prix, dispo et stripe.
-   - dispo : "ok" (dispo) | "low" (dernières dispos) | "no" (complet)
-   - stripe : ton lien Stripe Payment Link en abonnement mensuel (buy.stripe.com/...) */
+/* Formats de box. Les tarifs ci-dessous ne servent qu'en mode démo :
+   quand le backend est branché, ce sont les tarifs du backend qui s'affichent. */
 const BOXES = [
-  { vol:"12 m²", surf:"≈ 36 m³ · 3 m sous plafond", dim:"≈ 4 × 3 m · hauteur 3 m", equiv:"Le contenu d'un T2/T3 : meubles, électroménager, cartons.", prix:149, dispo:"ok", stripe:"" },
-  { vol:"24 m²", surf:"≈ 72 m³ · 3 m sous plafond", dim:"≈ 6 × 4 m · hauteur 3 m", equiv:"Une grande maison, du stock pro ou du matériel volumineux.", prix:269, dispo:"ok", stripe:"" }
+  { fmt:"12", vol:"12 m²", surf:"≈ 36 m³ · 3 m sous plafond", dim:"≈ 4 × 3 m · hauteur 3 m",
+    equiv:"Le contenu d'un T2/T3 : meubles, électroménager, cartons.", tarifs:{ jour:15, semaine:60, mois:149 } },
+  { fmt:"24", vol:"24 m²", surf:"≈ 72 m³ · 3 m sous plafond", dim:"≈ 6 × 4 m · hauteur 3 m",
+    equiv:"Une grande maison, du stock pro ou du matériel volumineux.", tarifs:{ jour:25, semaine:100, mois:269 } }
 ];
 
 /* ===================================================================== */
 /*  Le reste fonctionne tout seul — pas besoin d'y toucher.              */
 /* ===================================================================== */
 
-const dispoLabel = { ok:"Disponible", low:"Dernières dispos", no:"Complet" };
-let current = null;
+const UNIT = { jour:["jour","jours",1], semaine:["semaine","semaines",7] };
+const $ = id => document.getElementById(id);
+const API = CONFIG.api.replace(/\/$/,'');
+let current = null, type = "mois", freeToday = null, availTimer = null, availOk = !API;
+const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
 
+function badge(b){
+  if(!freeToday) return `<span class="dispo ok">Disponible</span>`;
+  const n = freeToday[b.fmt];
+  if(n===0) return `<span class="dispo no">Complet aujourd'hui</span>`;
+  if(n<=2)  return `<span class="dispo low">${n} disponible${n>1?'s':''}</span>`;
+  return `<span class="dispo ok">Disponible</span>`;
+}
 function renderBoxes(){
-  const grid = document.getElementById('boxGrid');
-  grid.innerHTML = BOXES.map((b,i)=>{
-    const full = b.dispo === "no";
-    return `
-    <div class="box-card reveal ${full?'full':''}">
-      <span class="dispo ${b.dispo}">${dispoLabel[b.dispo]}</span>
+  $('boxGrid').innerHTML = BOXES.map((b,i)=>`
+    <div class="box-card reveal">
+      ${badge(b)}
       <div class="vol">${b.vol}</div>
       <div class="surf">${b.surf}</div>
       <div class="equiv">${b.equiv}</div>
-      <div class="price">${b.prix} €<small> /mois</small></div>
+      <div class="price-grid">
+        <div><b>${b.tarifs.jour} €</b><span>/ jour</span></div>
+        <div><b>${b.tarifs.semaine} €</b><span>/ semaine</span></div>
+        <div><b>${b.tarifs.mois} €</b><span>/ mois</span></div>
+      </div>
       <div class="dim">Dimensions : ${b.dim}</div>
-      <button class="btn" ${full?'disabled':`onclick="openModal(${i})"`}>${full?'Complet':'Réserver ce box'}</button>
-    </div>`;
-  }).join('');
+      <button class="btn" onclick="openModal(${i})">Réserver ce box</button>
+    </div>`).join('');
   observeReveals();
 }
 
+async function loadBackend(){
+  if(!API) return;
+  try{
+    const c = await (await fetch(API+'/api/config')).json();
+    BOXES.forEach(b=>{ if(c.tarifs && c.tarifs[b.fmt]) b.tarifs = c.tarifs[b.fmt]; });
+    const a = await (await fetch(`${API}/api/availability?formule=jour&qty=1&start=${todayISO()}`)).json();
+    if(a.free) freeToday = a.free;
+  }catch(e){ /* backend injoignable : on garde l'affichage par défaut */ }
+  renderBoxes();
+}
+
+const fmtDate = d => d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const eur = n => n.toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';
+
+function setAvail(cls, txt){ const el=$('avail'); el.className='avail '+(cls||''); el.textContent=txt||''; }
+function checkAvail(){
+  if(!API){ availOk = true; return; }
+  clearTimeout(availTimer);
+  const date=$('fDate').value, q=type==='mois'?1:(parseInt($('fQty').value)||1);
+  if(!date){ setAvail('',''); availOk=false; $('payBtn').disabled=true; return; }
+  setAvail('wait','Vérification des disponibilités…'); $('payBtn').disabled=true;
+  availTimer = setTimeout(async()=>{
+    try{
+      const r = await (await fetch(`${API}/api/availability?formule=${type}&qty=${q}&start=${date}`)).json();
+      if(r.error){ setAvail('no', r.error); availOk=false; }
+      else if(r.free[current.fmt]>0){ setAvail('ok', `✓ Box ${current.vol} disponible pour ces dates`); availOk=true; }
+      else { setAvail('no', `Plus de box ${current.vol} libre pour ces dates. Essayez une autre date${current.fmt==='24'?' ou le format 12 m²':''}, ou appelez-nous.`); availOk=false; }
+    }catch(e){ setAvail('no','Impossible de vérifier les disponibilités. Réessayez dans un instant.'); availOk=false; }
+    $('payBtn').disabled = !availOk;
+  }, 350);
+}
+
+function update(){
+  if(!current) return;
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===type));
+  const t = current.tarifs;
+  let q = Math.max(1, parseInt($('fQty').value)||1); $('fQty').value = q;
+  const start = $('fDate').value ? new Date($('fDate').value+'T12:00:00') : null;
+
+  if(type==='mois'){
+    $('qtyField').style.visibility='hidden';
+    $('hint').textContent = "Abonnement mensuel sans engagement, renouvelé automatiquement chaque mois. Résiliable à tout moment.";
+    $('rLine').textContent = `Box ${current.vol} · au mois`;
+    $('rUnit').textContent = `${eur(t.mois)} / mois`;
+    $('rPeriod').textContent = start ? `À partir du ${fmtDate(start)}` : "Choisissez une date d'entrée";
+    $('rTotalLbl').textContent = "À payer aujourd'hui (1er mois)";
+    $('rTotal').textContent = eur(t.mois);
+  }else{
+    const [one,many,days] = UNIT[type];
+    $('qtyField').style.visibility='visible';
+    $('qtyLabel').textContent = `Nombre de ${many}`;
+    $('hint').textContent = type==='jour' && q>=4 && t.semaine < q*t.jour
+      ? `Astuce : la formule semaine (${eur(t.semaine)}) est plus avantageuse dès ${Math.ceil(t.semaine/t.jour)} jours.`
+      : type==='semaine' && q>=4 && t.mois < q*t.semaine
+      ? `Astuce : la formule mois (${eur(t.mois)}) est plus avantageuse pour une location longue.`
+      : "Paiement unique, pas de renouvellement automatique.";
+    $('rLine').textContent = `Box ${current.vol} · ${q} ${q>1?many:one}`;
+    $('rUnit').textContent = `${eur(t[type])} / ${one}`;
+    if(start){
+      const end = new Date(start); end.setDate(end.getDate() + q*days - 1);
+      $('rPeriod').textContent = q*days===1 ? `Le ${fmtDate(start)}` : `Du ${fmtDate(start)} au ${fmtDate(end)} inclus`;
+    } else $('rPeriod').textContent = "Choisissez une date d'entrée";
+    $('rTotalLbl').textContent = "Total à payer";
+    $('rTotal').textContent = eur(q*t[type]);
+  }
+  checkAvail();
+}
+
+function showOk(title,msg){
+  $('formView').style.display='none'; $('okView').style.display='';
+  $('okView').querySelector('h3').textContent = title; $('okMsg').textContent = msg;
+  $('modalBg').classList.add('show'); document.body.style.overflow='hidden';
+}
 function openModal(i){
-  current = BOXES[i];
-  document.getElementById('modalSub').textContent = `Box ${current.vol} · ${current.prix} €/mois`;
-  document.getElementById('recapBox').textContent = `Box ${current.vol}`;
-  document.getElementById('recapVol').textContent = current.surf;
-  document.getElementById('recapPrix').textContent = `${current.prix} €`;
-  document.getElementById('modalBg').classList.add('show');
+  current = BOXES[i]; type = "mois";
+  const t = current.tarifs;
+  $('modalSub').textContent = `Box ${current.vol} · ${current.surf}`;
+  $('pj').textContent = `${t.jour} €`; $('ps').textContent = `${t.semaine} €`; $('pm').textContent = `${t.mois} €`;
+  $('fQty').value = 1; $('fCgl').checked = false;
+  $('fDate').min = todayISO();
+  if(!$('fDate').value || $('fDate').value < todayISO()) $('fDate').value = todayISO();
+  $('formView').style.display=''; $('okView').style.display='none';
+  $('payBtn').textContent = API ? "Payer et réserver →" : "Envoyer ma demande →";
+  update();
+  $('modalBg').classList.add('show');
   document.body.style.overflow='hidden';
 }
 function closeModal(){
-  document.getElementById('modalBg').classList.remove('show');
+  $('modalBg').classList.remove('show');
   document.body.style.overflow='';
 }
-document.getElementById('modalClose').onclick = closeModal;
-document.getElementById('modalBg').onclick = e => { if(e.target.id==='modalBg') closeModal(); };
+$('modalClose').onclick = closeModal;
+$('modalBg').onclick = e => { if(e.target.id==='modalBg') closeModal(); };
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{ type=b.dataset.t; $('fQty').value=1; update(); });
+$('qMinus').onclick = ()=>{ $('fQty').value = Math.max(1,(parseInt($('fQty').value)||1)-1); update(); };
+$('qPlus').onclick  = ()=>{ $('fQty').value = (parseInt($('fQty').value)||1)+1; update(); };
+['fQty','fDate'].forEach(id=>$(id).addEventListener('input',update));
 
-document.getElementById('payBtn').onclick = async () => {
-  const nom = document.getElementById('fNom').value.trim();
-  const email = document.getElementById('fEmail').value.trim();
-  const tel = document.getElementById('fTel').value.trim();
-  const date = document.getElementById('fDate').value;
-  if(!nom || !email || !tel){ alert("Merci de renseigner votre nom, e-mail et téléphone."); return; }
+$('payBtn').onclick = async () => {
+  const nom = $('fNom').value.trim(), email = $('fEmail').value.trim(), tel = $('fTel').value.trim();
+  const date = $('fDate').value, qty = type==='mois' ? 1 : (parseInt($('fQty').value)||1);
+  if(!nom || !email || !tel || !date){ alert("Merci de renseigner la date d'entrée, votre nom, votre e-mail et votre téléphone."); return; }
+  if(!/^\S+@\S+\.\S+$/.test(email)){ alert("L'adresse e-mail semble incorrecte."); return; }
+  if(!$('fCgl').checked){ alert("Merci d'accepter les conditions générales de location."); return; }
 
-  // 1) On envoie la demande à Formspree si configuré (pour ton suivi)
-  if(CONFIG.formspree){
+  // Mode réel : le backend vérifie, bloque le box et ouvre le paiement Stripe
+  if(API){
+    const btn=$('payBtn'); btn.disabled=true; btn.textContent="Redirection vers le paiement…";
     try{
-      await fetch(CONFIG.formspree,{
-        method:"POST",
-        headers:{"Content-Type":"application/json","Accept":"application/json"},
-        body:JSON.stringify({nom,email,telephone:tel,date_entree:date,box:current.vol,prix_mensuel:current.prix})
-      });
-    }catch(e){ /* on continue même si l'envoi échoue */ }
+      const r = await fetch(API+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({format:current.fmt,formule:type,qty,start:date,name:nom,email,phone:tel,cgl:true})});
+      const d = await r.json();
+      if(d.url){ window.location.href = d.url; return; }
+      alert(d.error || "Une erreur est survenue. Merci de réessayer.");
+      if(d.full) checkAvail();
+    }catch(e){ alert("Connexion impossible. Merci de réessayer ou de nous appeler."); }
+    btn.disabled=false; btn.textContent="Payer et réserver →";
+    return;
   }
 
-  // 2) Paiement
-  if(CONFIG.paiementActif && current.stripe){
-    window.location.href = current.stripe;   // redirection Stripe
-  }else{
-    closeModal();
-    alert(`Merci ${nom} !\n\nVotre demande de réservation pour le box ${current.vol} (${current.prix} €/mois) est enregistrée. Nous vous recontactons très vite pour finaliser.`);
+  // Mode démo
+  const recap = `${$('rLine').textContent} — ${$('rPeriod').textContent} — ${$('rTotal').textContent}`;
+  if(CONFIG.formspree){
+    try{ await fetch(CONFIG.formspree,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({box:current.vol,formule:type,quantite:qty,date_entree:date,periode:$('rPeriod').textContent,total:$('rTotal').textContent,nom,email,telephone:tel})}); }catch(e){}
   }
+  showOk("Demande enregistrée", `Merci ${nom} ! Votre demande (${recap}) est bien enregistrée. Nous vous recontactons très vite pour finaliser votre réservation.`);
 };
+
+/* Retour depuis la page de paiement Stripe */
+(function(){
+  const q = new URLSearchParams(location.search), r = q.get('reservation');
+  if(!r) return;
+  if(r==='ok') showOk("Réservation confirmée", "Merci ! Votre paiement est validé et votre box est réservé. Vous allez recevoir un reçu par e-mail. Nous vous contactons rapidement pour vous transmettre vos accès.");
+  if(r==='annulee') showOk("Paiement annulé", "Aucun montant n'a été débité. Le box que vous aviez sélectionné sera de nouveau proposé d'ici quelques minutes.");
+  history.replaceState(null,'',location.pathname+location.hash);
+})();
 
 /* nav mobile */
 document.getElementById('navToggle').onclick = () =>
@@ -554,6 +702,7 @@ function observeReveals(){
 document.getElementById('year').textContent = new Date().getFullYear();
 renderBoxes();
 observeReveals();
+loadBackend();
 </script>
 </body>
 </html>
