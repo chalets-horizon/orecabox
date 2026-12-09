@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mentions légales — Oreca Box</title>
+<meta name="description" content="Mentions légales du site orecabox.fr." />
+<link rel="canonical" href="https://orecabox.fr/mentions-legales.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EDE7DB;--paper-2:#E4DCCB;--ink:#191510;--ink-soft:#4a4239;--rust:#C24A1B;--line:#d3c8b4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+header{border-bottom:1px solid var(--line);background:rgba(237,231,219,.9)}
+.bar{max-width:860px;margin:0 auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.4rem;letter-spacing:-.04em;display:flex;align-items:center;gap:.45rem;color:var(--ink);text-decoration:none}
+.logo .dot{width:11px;height:11px;background:var(--rust);border-radius:50%;display:inline-block}
+.back{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.92rem}
+main{max-width:860px;margin:0 auto;padding:48px 22px 80px}
+h1{font-family:"Bricolage Grotesque";font-size:clamp(2rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:10px}
+.meta{color:var(--ink-soft);font-size:.92rem;margin-bottom:34px}
+h2{font-family:"Bricolage Grotesque";font-size:1.3rem;letter-spacing:-.01em;margin:34px 0 10px;color:var(--ink)}
+h2 span{color:var(--rust)}
+p,li{font-size:1rem;color:var(--ink-soft)}
+p{margin-bottom:10px}
+ul{margin:0 0 12px 22px}
+li{margin-bottom:5px}
+b{color:var(--ink)}
+.box{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.ph{background:#fff1b8;padding:0 4px;border-radius:3px}
+footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;font-size:.85rem;color:var(--ink-soft)}
+footer a{color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="/" class="logo">Oreca<span class="dot"></span>Box</a><a href="/" class="back">← Retour au site</a></div></header>
+<main>
+<h1>Mentions légales</h1>
+<p class="meta">Site orecabox.fr</p>
+<h2>Éditeur du site</h2>
+<p>SCI ORECA, société civile immobilière au capital de <span class="ph">[capital]</span> €, immatriculée au RCS de <span class="ph">[ville]</span> sous le n° <span class="ph">[SIREN]</span>, n° de TVA intracommunautaire <span class="ph">[n° TVA]</span>.<br>Siège social : 294 Grande Rue, 38470 L'Albenc.<br>Téléphone : 07 69 73 79 61 — E-mail : contact@orecabox.fr</p>
+<p>Directeur de la publication : Anthony Ouzeau, gérant.</p>
+<h2>Hébergement</h2>
+<p>Site : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Service de réservation : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.<br>Paiements : Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Dublin 2, Irlande.</p>
+<h2>Propriété intellectuelle</h2>
+<p>Les textes, visuels et éléments graphiques du site sont la propriété de la SCI ORECA, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+<h2>Données personnelles</h2>
+<p>Le traitement des données collectées lors des réservations est décrit à l'article 13 des <a href="/conditions-generales.html">conditions générales de location</a>. Le site n'utilise pas de cookies publicitaires ni de mesure d'audience.</p>
+</main>
+</main>
+<footer>© <span id="y"></span> Oreca Box — SCI Oreca · <a href="/conditions-generales.html">Conditions générales</a> · <a href="/">Accueil</a></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
