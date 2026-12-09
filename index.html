@@ -373,6 +373,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;margin-top:30px}
     <div class="faq">
       <div class="q reveal"><button>Quelle taille de box me faut-il ?<span class="plus"></span></button><div class="a"><p>Nos box font 24 m² avec 3 m sous plafond (soit ~72 m³), et peuvent être divisés en deux modules de 12 m². En repère : 12 m² ≈ un T2/T3, 24 m² ≈ une grande maison ou du stock professionnel. Un doute ? Appelez-nous, on vous oriente.</p></div></div>
       <div class="q reveal"><button>Y a-t-il une durée minimum ?<span class="plus"></span></button><div class="a"><p>Non. Vous pouvez louer un box dès une journée, à la semaine, ou au mois. La formule mensuelle est un abonnement sans engagement : il se renouvelle chaque mois et vous l'arrêtez quand vous voulez.</p></div></div>
+      <div class="q reveal"><button>Comment sont comptés les jours ?<span class="plus"></span></button><div class="a"><p>Comme à l'hôtel : chaque jour réservé correspond à 24 h, de 10 h à 10 h le lendemain. Pour 2 jours réservés à partir du 18, vous entrez le 18 dès 10 h et libérez le box le 20 avant 10 h. En formule mois, l'entrée se fait également dès 10 h le jour choisi.</p></div></div>
       <div class="q reveal"><button>Comment j'accède à mon box ?<span class="plus"></span></button><div class="a"><p>Après paiement, vous recevez votre code d'accès personnel par e-mail. Vous accédez librement au site et à votre box pendant les horaires d'ouverture.</p></div></div>
       <div class="q reveal"><button>Mes affaires sont-elles en sécurité ?<span class="plus"></span></button><div class="a"><p>Le site est sous vidéosurveillance avec accès contrôlé par code. Les box sont individuels, fermés et ventilés. Nous vous recommandons d'assurer les biens de valeur.</p></div></div>
       <div class="q reveal"><button>Le paiement est-il sécurisé ?<span class="plus"></span></button><div class="a"><p>Oui. Le paiement se fait par carte bancaire via une plateforme sécurisée. Vos coordonnées bancaires ne transitent jamais en clair.</p></div></div>
@@ -579,7 +580,7 @@ function update(){
     $('hint').textContent = "Abonnement mensuel sans engagement, renouvelé automatiquement chaque mois. Résiliable à tout moment.";
     $('rLine').textContent = `Box ${current.vol} · au mois`;
     $('rUnit').textContent = `${eur(t.mois)} / mois`;
-    $('rPeriod').textContent = start ? `À partir du ${fmtDate(start)}` : "Choisissez une date d'entrée";
+    $('rPeriod').textContent = start ? `Entrée le ${fmtDate(start)} dès 10 h` : "Choisissez une date d'entrée";
     $('rTotalLbl').textContent = "À payer aujourd'hui (1er mois)";
     $('rTotal').textContent = eur(t.mois);
   }else{
@@ -590,12 +591,12 @@ function update(){
       ? `Astuce : la formule semaine (${eur(t.semaine)}) est plus avantageuse dès ${Math.ceil(t.semaine/t.jour)} jours.`
       : type==='semaine' && q>=4 && t.mois < q*t.semaine
       ? `Astuce : la formule mois (${eur(t.mois)}) est plus avantageuse pour une location longue.`
-      : "Paiement unique, pas de renouvellement automatique.";
+      : (type==='jour' ? "1 jour = 24 h, de 10 h à 10 h le lendemain. " : "1 semaine = 7 jours, de 10 h à 10 h. ") + "Paiement unique, sans renouvellement.";
     $('rLine').textContent = `Box ${current.vol} · ${q} ${q>1?many:one}`;
     $('rUnit').textContent = `${eur(t[type])} / ${one}`;
     if(start){
-      const end = new Date(start); end.setDate(end.getDate() + q*days - 1);
-      $('rPeriod').textContent = q*days===1 ? `Le ${fmtDate(start)}` : `Du ${fmtDate(start)} au ${fmtDate(end)} inclus`;
+      const end = new Date(start); end.setDate(end.getDate() + q*days);
+      $('rPeriod').textContent = `Entrée le ${fmtDate(start)} dès 10 h — sortie le ${fmtDate(end)} avant 10 h`;
     } else $('rPeriod').textContent = "Choisissez une date d'entrée";
     $('rTotalLbl').textContent = "Total à payer";
     $('rTotal').textContent = eur(q*t[type]);
