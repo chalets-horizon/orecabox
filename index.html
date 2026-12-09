@@ -310,9 +310,9 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;margin-top:30px}
   <div class="hero-bg" role="img" aria-label="Façade bardée bois des box Oreca Box à L'Albenc"></div>
   <div class="wrap">
     <div class="hero-content reveal in">
-      <span class="eyebrow">Garde-meuble à L'Albenc (38)</span>
+      <span class="eyebrow">Garde-meuble à L'Albenc (38) · Ouverture le 1er février 2027</span>
       <h1>Votre espace en plus,<br><span class="accent">quand vous voulez.</span></h1>
-      <p class="lead">Réservez un box de 12 ou 24 m², payez en ligne, accédez à vos affaires en toute liberté. Sans engagement.</p>
+      <p class="lead">Réservez dès maintenant votre box de 12 ou 24 m² pour une entrée à partir du 1er février 2027. Paiement en ligne, accès en toute liberté, sans engagement.</p>
       <div class="hero-cta">
         <a href="#boxes" class="btn">Voir les box disponibles</a>
         <a href="#etapes" class="btn ghost">Comment ça marche</a>
@@ -580,12 +580,14 @@ const UNIT = { jour:["jour","jours",1], semaine:["semaine","semaines",7] };
 const $ = id => document.getElementById(id);
 const API = CONFIG.api.replace(/\/$/,'');
 let current = null, type = "mois", freeToday = null, availTimer = null, availOk = !API;
+const OUVERTURE = "2027-02-01";
 const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const minStart = () => { const t=todayISO(); return t < OUVERTURE ? OUVERTURE : t; };
 
 function badge(b){
   if(!freeToday) return `<span class="dispo ok">Disponible</span>`;
   const n = freeToday[b.fmt];
-  if(n===0) return `<span class="dispo no">Complet aujourd'hui</span>`;
+  if(n===0) return `<span class="dispo no">Complet à l'ouverture</span>`;
   if(n<=2)  return `<span class="dispo low">${n} disponible${n>1?'s':''}</span>`;
   return `<span class="dispo ok">Disponible</span>`;
 }
@@ -612,7 +614,7 @@ async function loadBackend(){
   try{
     const c = await (await fetch(API+'/api/config')).json();
     BOXES.forEach(b=>{ if(c.tarifs && c.tarifs[b.fmt]) b.tarifs = c.tarifs[b.fmt]; });
-    const a = await (await fetch(`${API}/api/availability?formule=jour&qty=1&start=${todayISO()}`)).json();
+    const a = await (await fetch(`${API}/api/availability?formule=jour&qty=1&start=${minStart()}`)).json();
     if(a.free) freeToday = a.free;
   }catch(e){ /* backend injoignable : on garde l'affichage par défaut */ }
   renderBoxes();
@@ -686,8 +688,8 @@ function openModal(i){
   $('modalSub').textContent = `Box ${current.vol} · ${current.surf}`;
   $('pj').textContent = `${t.jour} €`; $('ps').textContent = `${t.semaine} €`; $('pm').textContent = `${t.mois} €`;
   $('fQty').value = 1; $('fCgl').checked = false;
-  $('fDate').min = todayISO();
-  if(!$('fDate').value || $('fDate').value < todayISO()) $('fDate').value = todayISO();
+  $('fDate').min = minStart();
+  if(!$('fDate').value || $('fDate').value < minStart()) $('fDate').value = minStart();
   $('formView').style.display=''; $('okView').style.display='none';
   $('payBtn').textContent = API ? "Payer et réserver →" : "Envoyer ma demande →";
   update();
